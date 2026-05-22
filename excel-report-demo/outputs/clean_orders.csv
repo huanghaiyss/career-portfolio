@@ -1,0 +1,9 @@
+﻿order_id,order_date,customer,category,product,quantity,unit_price,status,amount,month,needs_check
+A001,2026-01-03,华东客户A,office,Printer Paper,10,23.5,paid,235.0,2026-01,False
+A002,,华南客户B,computer,Keyboard,2,89.0,paid,178.0,,True
+A003,2026-01-12,华东客户A,office,Notebook,0,12.0,paid,0.0,2026-01,True
+A004,2026-02-02,华北客户C,computer,Mouse,5,39.9,cancelled,199.5,2026-02,True
+A005,2026-02-11,华南客户B,office,Pen Set,20,6.5,paid,130.0,2026-02,False
+A006,2026-02-15,华东客户A,computer,USB Hub,3,59.0,paid,177.0,2026-02,False
+A007,2026-03-04,华西客户D,office,Folder,30,3.2,paid,96.0,2026-03,False
+A008,2026-03-09,华北客户C,computer,Monitor Stand,1,129.0,paid,129.0,2026-03,False

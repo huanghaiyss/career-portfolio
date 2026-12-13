@@ -34,6 +34,7 @@ export function spans(input) {
           parent: traceId + ":" + parentSpanId,
           start: BigInt(a),
           end: BigInt(b),
+          message: String(s.status?.message ?? ""),
           error: s.status?.code === 2,
         });
       }
@@ -54,6 +55,8 @@ export function spans(input) {
       service: r.service,
       id: r.key,
       error: r.error,
+      parent: r.parent,
+      message: r.message,
       offset: Number(r.start - rows[0].start) / 1e6,
       ms: Number(r.end - r.start) / 1e6,
       self: Number(r.end - r.start - covered) / 1e6,
@@ -89,7 +92,12 @@ export const sample = JSON.stringify(
                       parentSpanId: p ? String(p).padStart(16, "0") : "",
                       startTimeUnixNano: String(a * 1e6),
                       endTimeUnixNano: String(b * 1e6),
-                      status: { code: error ? 2 : 1 },
+                      status: {
+                        code: error ? 2 : 1,
+                        message: error
+                          ? "Read timeout · cache unavailable"
+                          : "",
+                      },
                     },
                   ]
                 : [],
